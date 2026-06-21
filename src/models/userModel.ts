@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema({
         unique: true,
     },
     password: {
-        types :String,
+        type :String,
         required : [true, "Please provide a password"],
     },
     isVerified: {

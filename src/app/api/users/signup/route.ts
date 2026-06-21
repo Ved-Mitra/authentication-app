@@ -1,14 +1,12 @@
 import {connect} from "@/dbConfig/dbConfig";
 import User from "@/models/userModel";
-import user from "@/models/userModel";
-import bcrypt from "bcryptjs";
 import bcryptjs from "bcryptjs";
 import { NextRequest,NextResponse } from "next/server";
 
-connect();
 
 export async function POST(request:NextRequest) {
     try {
+        await connect();
         const reqBody = await request.json()
         const {username,email,password} = reqBody
         console.log(reqBody); //REMOVE in PRODUCTION
@@ -35,6 +33,7 @@ export async function POST(request:NextRequest) {
 
         return NextResponse.json({message: "User created successfully", success: true, savedUser})
     } catch(error:any) {
+        console.error("FULL ERROR DETAILS: ", error);
         return NextResponse.json({error:error.message},{status:500})
     }
 }
